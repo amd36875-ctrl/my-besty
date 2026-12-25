@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Bestie</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0704;color:#fff4e6;font-family:system-ui,sans-serif;display:flex;justify-content:center}
+main{width:min(100vw,460px,56.25vh);min-width:300px;text-align:center}
+.stage{position:relative;aspect-ratio:36/37;overflow:hidden;cursor:pointer}
+canvas{width:100%;height:100%;display:block}
+.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0704aa,#0000 16%,#0000 88%,#0b0704),radial-gradient(#0000 55%,#0b0704aa)}
+#cap,#big,#chip{position:absolute;left:0;right:0;z-index:2;pointer-events:none;text-shadow:0 2px 18px #000,0 0 6px #000;transition:opacity .5s}
+#cap{top:5%;font:italic 30px/1.15 'Instrument Serif',Georgia,serif;white-space:pre-line}
+#big{top:47%;font:700 42px 'Playfair Display',Georgia,serif}
+#chip{top:72%;font:italic 19px 'Instrument Serif',Georgia,serif}
+h1{font-size:14px;line-height:1.35;padding:6px 12px 10px}
+.ed{margin:0 14px;border:1px solid #ffd6a52e;border-radius:10px;background:#17100c;text-align:left;font:11px/1.6 ui-monospace,monospace}
+.bar{display:flex;justify-content:space-between;padding:4px 10px;border-bottom:1px solid #ffd6a51f;color:#bca48c;font-size:9px}
+pre{font:inherit;padding:6px 10px;height:118px;white-space:pre-wrap}
+p{font-size:11px;padding:10px;color:#cbb59f}
+</style></head><body><main><audio id="m" src="song.mp3" autoplay loop preload="auto" playsinline></audio>
+<div class="stage" id="st"><canvas id="c"></canvas><video id="v" src="friend.mp4" muted autoplay loop playsinline preload="auto" style="position:absolute;width:1px;height:1px;opacity:0"></video><div id="cap"></div><div id="big">My Bestie</div><div id="chip"></div></div>
+<h1>I wrote “my best friend” in 60 languages<br>and it turned into you</h1>
+<div class="ed"><div class="bar"><span>for-bestie.ts</span><span id="n"></span></div><pre id="t"></pre></div>
+<p id="h">tap anywhere for music</p>
+</main><script>
+const L="English:My best friend|Bangla:আমার প্রিয় বান্ধবী|French:Ma meilleure amie|Spanish:Mi mejor amiga|Italian:La mia migliore amica|Portuguese:Minha melhor amiga|German:Meine beste Freundin|Dutch:Mijn beste vriendin|Swedish:Min bästa vän|Norwegian:Min beste venn|Danish:Min bedste veninde|Icelandic:Besta vinkona mín|Finnish:Paras ystäväni|Estonian:Mu parim sõbranna|Latvian:Mana labākā draudzene|Lithuanian:Mano geriausia draugė|Polish:Moja najlepsza przyjaciółka|Czech:Moje nejlepší kamarádka|Slovak:Moja najlepšia kamarátka|Hungarian:A legjobb barátnőm|Romanian:Cea mai bună prietenă|Bulgarian:Най-добрата ми приятелка|Russian:Моя лучшая подруга|Ukrainian:Моя найкраща подруга|Serbian:Моја најбоља другарица|Croatian:Moja najbolja prijateljica|Slovene:Moja najboljša prijateljica|Macedonian:Мојата најдобра другарка|Albanian:Shoqja ime më e mirë|Greek:Η καλύτερή μου φίλη|Turkish:En iyi arkadaşım|Azerbaijani:Ən yaxşı rəfiqəm|Arabic:أعز صديقاتي|Persian:بهترین دوست من|Urdu:میری بہترین سہیلی|Hebrew:החברה הכי טובה שלי|Hindi:मेरी सबसे अच्छी सहेली|Marathi:माझी जिवलग मैत्रीण|Nepali:मेरो मिल्ने साथी|Gujarati:મારી ખાસ બહેનપણી|Punjabi:ਮੇਰੀ ਪੱਕੀ ਸਹੇਲੀ|Tamil:என் சிறந்த தோழி|Telugu:నా ప్రాణ స్నేహితురాలు|Kannada:ನನ್ನ ಆತ್ಮೀಯ ಗೆಳತಿ|Malayalam:എന്റെ ഉറ്റ കൂട്ടുകാരി|Chinese:我最好的朋友|Japanese:私の親友|Korean:나의 베프|Vietnamese:Bạn thân nhất của tôi|Thai:เพื่อนรักของฉัน|Indonesian:Sahabat terbaikku|Malay:Sahabat baik saya|Filipino:Matalik kong kaibigan|Swahili:Rafiki yangu mkubwa|Afrikaans:My beste vriendin|Irish:Mo chara is fearr|Welsh:Fy ffrind gorau|Catalan:La meva millor amiga|Basque:Nire lagunik onena|Armenian:Իմ լավագույն ընկերուհին".split("|").map(s=>s.split(":"));
+const CODE=["type('My Bestie')","const words = inEveryLanguage(60)","camera.pullOut({ slowly: true })","words.turnInto(herVideo)","bestie.forever()"];
+const $=id=>document.getElementById(id),cv=$("c"),g=cv.getContext("2d"),F="px 'Playfair Display',Georgia,serif";
+const v=$("v"),VW=762,VH=1354;let W,H,D,words=[],mask,t0;
+function build(){const m=document.createElement("canvas").getContext("2d");m.font="700 6"+F;let n=0,row=0;
+ for(let y=0;y<VH;y+=5.6,row++){let x=-(row*13%40);while(x<VW){const s=L[(n*7+row*11+Math.floor(n/60))%60][1],w=m.measureText(s).width;words.push({x,y:y+5,w,s});x+=w+1.6;n++}}
+ $("n").textContent=words.length.toLocaleString()+" “My Bestie”s";
+ mask=document.createElement("canvas");mask.width=VW*2;mask.height=VH*2;const c=mask.getContext("2d");c.scale(2,2);c.fillStyle="#fff";c.font="700 6"+F;for(const w of words)c.fillText(w.s,w.x,w.y)}
+function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D}
+const K=[[0,381,720,17],[1.6,381,720,14],[4.2,381,720,3.2],[7,381,720,1],[11,420,730,1.25],[16,381,720,1]];
+function cam(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];let p=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0])));p=p*p*(3-2*p);
+ const z=a[3]*Math.pow(b[3]/a[3],p),q=a[3]==b[3]?p:(1/z-1/a[3])/(1/b[3]-1/a[3]);return{x:a[1]+(b[1]-a[1])*q,y:a[2]+(b[2]-a[2])*q,z}}
+function frame(now){const t=Math.min(16,(now-t0)/1000),c=cam(t),k=c.z*W/VW;
+ const world=()=>{g.setTransform(D,0,0,D,0,0);g.translate(W/2,H/2);g.scale(k,k);g.translate(-c.x,-c.y)};
+ g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="source-over";g.clearRect(0,0,cv.width,cv.height);world();
+ if(k*D<2.6)g.drawImage(mask,0,0,VW,VH);
+ else{g.fillStyle="#fff";g.font="700 6"+F;const x0=c.x-W/2/k,x1=c.x+W/2/k,y0=c.y-H/2/k,y1=c.y+H/2/k;for(const w of words)if(w.x<x1&&w.x+w.w>x0&&w.y>y0&&w.y-7<y1)g.fillText(w.s,w.x,w.y)}
+ g.globalCompositeOperation="source-in";
+ if(v.readyState>1)g.drawImage(v,0,0,VW,VH);
+ /* warm, bright words */
+ g.globalCompositeOperation="source-atop";g.fillStyle=`rgba(255,196,140,${t<4?.7-t*.13:.2})`;g.fillRect(0,0,VW,VH);
+ g.globalCompositeOperation="destination-over";
+ if(v.readyState>1){g.globalAlpha=.4;g.drawImage(v,0,0,VW,VH);g.globalAlpha=1}
+ g.setTransform(1,0,0,1,0,0);g.fillStyle="#140b06";g.fillRect(0,0,cv.width,cv.height);
+ $("big").style.opacity=t<2?1:0;
+ $("cap").textContent=t<2.2?"before 2026 ends,\nI made you this":t<5.6?"one love, every language":t<10?"until it became you":t>15?"forever yours":"";
+ $("t").textContent=CODE.join("\n").slice(0,Math.floor(t*11))+"▍";requestAnimationFrame(frame)}
+(async()=>{try{await Promise.race([document.fonts.load("700 20px 'Playfair Display'"),new Promise(r=>setTimeout(r,2000))])}catch(e){}
+ size();build();t0=performance.now();requestAnimationFrame(frame)})();
+v.muted=true;v.play().catch(()=>{});addEventListener("click",()=>v.play().catch(()=>{}));
+addEventListener("resize",()=>{if(W)size()});
+const m=$("m"),hint=()=>$("h").textContent="tap the picture to replay";
+m.addEventListener("playing",hint);
+m.play().catch(()=>{});
+addEventListener("click",e=>{
+ if(m.paused){m.play().catch(()=>{});t0=performance.now()}
+ else if($("st").contains(e.target)){t0=performance.now();m.currentTime=0}
+});
+</script></body></html>
